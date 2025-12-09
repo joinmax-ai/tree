@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Gemini 魔法圣诞树</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      /* Custom animations that are hard to do purely with Tailwind utilities */
+      @keyframes sway {
+        0% { transform: rotate(-2deg); }
+        50% { transform: rotate(2deg); }
+        100% { transform: rotate(-2deg); }
+      }
+      @keyframes twinkle {
+        0%, 100% { opacity: 1; transform: scale(1); }
+        50% { opacity: 0.5; transform: scale(0.8); }
+      }
+      @keyframes snow-fall {
+        0% { transform: translateY(-10vh) translateX(-10px); opacity: 1; }
+        100% { transform: translateY(110vh) translateX(10px); opacity: 0.3; }
+      }
+      .animate-sway {
+        animation: sway 4s ease-in-out infinite;
+        transform-origin: bottom center;
+      }
+      .animate-twinkle {
+        animation: twinkle 1.5s ease-in-out infinite;
+      }
+      .animate-snow {
+        animation: snow-fall 10s linear infinite;
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "@google/genai": "https://aistudiocdn.com/@google/genai@^1.32.0",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body>
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
